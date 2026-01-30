@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* FONDO */
+        body {
+            min-height: 100vh;
+            background: linear-gradient( rgba(20, 40, 80, 0.65), rgba(20, 40, 80, 0.85) ), url("abstract-flower-3440x1440-14203.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+
+        /* MARCO */
+        .phone-frame {
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 25px 60px rgba(0, 60, 120, 0.25);
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .header {
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #e6f1f8;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #9ad7ff, #5bb7e6);
+            border-radius: 50%;
+        }
+
+        .username {
+            font-weight: 600;
+            color: #2b5d7c;
+            font-size: 14px;
+        }
+
+        /* POST */
+        .post {
+            background: linear-gradient(180deg, #bfe7ff, #8fcdf0);
+            padding: 60px 25px;
+            text-align: center;
+        }
+
+            .post p {
+                color: #ffffff;
+                font-size: 22px;
+                font-weight: 500;
+                line-height: 1.5;
+            }
+
+        /* FOOTER */
+        .footer {
+            padding: 14px 20px;
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            font-size: 26px;
+        }
+
+        /* LIKE */
+        .like {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+            .like.liked {
+                color: #ff3b5c;
+                animation: pop 0.4s ease;
+            }
+
+        @keyframes pop {
+            0% {
+                transform: scale(1);
+            }
+
+            40% {
+                transform: scale(1.4);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* CORAZONES FLOTANTES */
+        .heart-float {
+            position: absolute;
+            color: #ff3b5c;
+            font-size: 22px;
+            animation: floatUp 1s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-80px) scale(1.5);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="phone-frame">
+
+        <div class="header">
+            <div class="avatar"></div>
+            <div class="username">para_ti</div>
+        </div>
+
+        <div class="post">
+            <p>
+                Buenas noches señorita Anais, espero se encuentre bien esta noche.
+                Bueno queria aprovechar que no tamos jugando ni nada para decirte y
+                mas que nada, agradecerte por hacer el esfuerzo de tolerarme y por
+                apoyar mis estupideces jajaja, no se mucho de ti pero al menos lo que
+                veo, me demuestra que eres una gran mujer, quizas con ataques de ira o
+                cosas asi jaja, pero realmente te considero una increible persona y una
+                gran mujer, la mejor en mi opinion.
+            </p>
+        </div>
+
+        <div class="footer">
+            <span class="like" id="likeBtn">🤍</span>
+            💬 ✉️
+        </div>
+
+    </div>
+
+    <script>
+const likeBtn = document.getElementById("likeBtn");
+
+likeBtn.addEventListener("click", (e) => {
+  if (!likeBtn.classList.contains("liked")) {
+    likeBtn.classList.add("liked");
+    likeBtn.textContent = "❤️";
+    createHeart(e.clientX, e.clientY);
+  } else {
+    likeBtn.classList.remove("liked");
+    likeBtn.textContent = "🤍";
+  }
+});
+
+function createHeart(x, y) {
+  const heart = document.createElement("div");
+  heart.className = "heart-float";
+  heart.textContent = "❤️";
+  heart.style.left = x + "px";
+  heart.style.top = y + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 1000);
+}
+    </script>
+
+</body>
+</html>
